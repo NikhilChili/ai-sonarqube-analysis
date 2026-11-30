@@ -1,0 +1,29 @@
+{
+  "name": "ai-sonarqube-issue-fixer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered SonarQube issue analysis and fix suggestions for GitHub Pull Requests",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @ai-sonar/shared",
+    "dev:api": "npm run build:shared && npm run start:dev -w @ai-sonar/api",
+    "dev:web": "npm run build:shared && npm run dev -w @ai-sonar/web",
+    "build": "npm run build:shared && npm run build -w @ai-sonar/api && npm run build -w @ai-sonar/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:shared && npm run test --workspaces --if-present",
+    "test:e2e": "npm run build:shared && npm run test:e2e -w @ai-sonar/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.2"
+  }
+}

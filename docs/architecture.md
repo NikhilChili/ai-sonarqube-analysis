@@ -3,20 +3,20 @@
 ## Overview
 
 ```
-Browser ──► Next.js (apps/web, :3000) ──/api/* rewrite──► NestJS (apps/api, :3001)
+Browser ──► Next.js (frontend/, :3001) ──/api/* rewrite──► NestJS (backend/, :3000)
                                                               ├─► GitHub REST API     (Phase 2, 5)
                                                               ├─► SonarQube Web API   (Phase 3)
                                                               └─► Anthropic Claude    (Phase 4)
 ```
 
-- **apps/web** renders the dashboard. Client code only ever calls same-origin `/api/*`; the
+- **frontend/** renders the dashboard. Client code only ever calls same-origin `/api/*`; the
   `rewrites()` in `next.config.ts` forwards those requests to the backend on the server side. As a
   result the backend URL is not in the client bundle and no CORS configuration is required.
-- **apps/api** owns every external integration and every secret. Environment variables are validated
+- **backend/** owns every external integration and every secret. Environment variables are validated
   at boot with Zod (`src/config/env.validation.ts`).
-- **packages/shared** holds the request/response contracts (e.g. `HealthResponse`) and domain constants
-  (e.g. `SONAR_SEVERITIES`) so both apps stay in sync. It compiles to CommonJS in `dist/`; root `dev:*`,
-  `build`, `typecheck` and `test` scripts build it first.
+- **`src/shared`** (an identical copy in `backend/` and `frontend/`) holds the request/response
+  contracts (e.g. `HealthResponse`) and domain constants (e.g. `SONAR_SEVERITIES`). Keep the two
+  copies in sync by hand whenever an API contract changes.
 
 ## State
 

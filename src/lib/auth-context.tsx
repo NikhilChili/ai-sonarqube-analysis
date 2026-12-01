@@ -34,7 +34,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const controller = new AbortController();
     fetchSession(controller.signal)
-      .then((session) => setState({ status: 'ready', session }))
+      .then((session) => {
+        // Switch the per-user browser storage before the first render that shows this user, so a
+        // returning user's saved GitHub token is there immediately (no flash of the token prompt).
+        const login = session.user?.login ?? null;
+        githubToken.setUser(login);
+        prHistory.setUser(login);
+        setState({ status: 'ready', session });
+      })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setState({

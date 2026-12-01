@@ -25,7 +25,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh items-center justify-center p-4" aria-busy="true">
       {state.status === 'error' ? (
         <p className="max-w-sm text-center text-sm text-destructive">
-          {state.message} Make sure the API is running with <code>npm run dev:api</code>.
+          {state.message} Make sure the app is running with <code>npm run dev</code>.
         </p>
       ) : (
         <Skeleton className="h-8 w-48" />
